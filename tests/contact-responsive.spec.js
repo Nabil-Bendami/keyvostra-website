@@ -74,8 +74,8 @@ for (const width of [320, 375, 390, 430, 768]) {
       await expect(channels.locator("strong").first()).toHaveCSS("line-height", "24px");
       await expect(channels.locator("small").first()).toHaveCSS("font-size", "14px");
       await expect(channels.locator("small").first()).toHaveCSS("line-height", "20px");
-      await expect(channels.locator('a[href="mailto:keyvostrauk.advisory@gmail.com"]'))
-        .toContainText("keyvostrauk.advisory@gmail.com");
+      await expect(countries.nth(1).locator('a[href="mailto:Contact@keyvostra.com"]'))
+        .toContainText("Contact@keyvostra.com");
       await expect(channels.locator('a[href="tel:+447759017924"]')).toHaveCount(1);
       await expect(channels.locator('a[href="tel:+212684414018"]')).toHaveCount(1);
       await expect(channels.locator('a[href^="https://wa.me/212777884649"]')).toHaveCount(1);

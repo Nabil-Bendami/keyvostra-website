@@ -13,7 +13,7 @@ export const site = {
     name: "Abdelmounaim Sraitah",
     phone: "+44 77 5901 7924",
     phoneHref: "tel:+447759017924",
-    email: "keyvostrauk.advisory@gmail.com",
+    email: "Contact@keyvostra.com",
     country: "United Kingdom (UK)",
   },
   contact: {
