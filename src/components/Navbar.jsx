@@ -7,6 +7,7 @@ const links = [
   ["Le groupe", "/#approche"],
   ["Nos expertises", "/#expertises"],
   ["Notre univers", "/#univers"],
+  ["Jeunesse & Lifestyle", "/community"],
   ["Contact", "/#contact"],
 ];
 export default function Navbar() {

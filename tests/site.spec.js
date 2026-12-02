@@ -100,24 +100,9 @@ test("language switches preserve form input and stored preference", async ({
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
 });
 
-test("silent introduction, written presentation and keyboard dismissal", async ({
-  page,
-}) => {
+test("founder video greeting is absent", async ({ page }) => {
   await page.goto("/");
-  await page.locator(".language-picker select").selectOption("en");
-  await page.locator(".greeting-preview").click();
-  const dialog = page.locator(".greeting-dialog");
-  await expect(dialog).toBeVisible();
-  await expect(dialog.locator(".greeting-introduction")).toHaveCount(2);
-  await expect(dialog).toContainText("five areas of expertise");
-  await expect(dialog.locator("video")).toHaveJSProperty("muted", true);
-  await expect(dialog.locator("source")).toHaveAttribute(
-    "src",
-    "/videos/founder-explaining.mp4",
-  );
-  await page.keyboard.press("Escape");
-  await expect(dialog).not.toBeVisible();
-  await expect(page.locator(".greeting-preview")).toBeFocused();
+  await expect(page.locator(".video-greeting, .greeting-dialog")).toHaveCount(0);
 });
 
 test("LinkedIn clicks open the exact profile in a new tab", async ({

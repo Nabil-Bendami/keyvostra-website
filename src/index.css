@@ -3670,3 +3670,19 @@ html[dir="rtl"] .cinematic-bottom { font-size: 11px; }
 @media (max-width: 759px) {
   .greeting-dialog video { max-height: 38dvh; width: 100%; }
 }
+
+/* Reference ecosystem and updated positioning */
+.cinematic-hero { height: auto; min-height: max(100svh, 780px); max-height: none; }
+.cinematic-group { margin-bottom: 20px; }
+.cinematic-headline { max-width: 1050px; margin: 18px auto 12px; font-size: clamp(1.35rem, 2.5vw, 2.4rem); line-height: 1.25; font-weight: 600; }
+.cinematic-description { max-width: 850px; margin-inline: auto; font-size: clamp(.95rem, 1.3vw, 1.1rem); }
+.home-pillars { padding-block: 100px; }
+.home-pillars h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 30px; }
+.home-pillars-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.home-pillar { background: #f1f3f4; padding: 24px; display: flex; flex-direction: column; gap: 14px; border-top: 2px solid #557dc3; }
+.home-pillar h3 { font-size: 1.2rem; font-weight: 700; }
+.home-pillar p { line-height: 1.7; flex: 1; }
+.home-pillar:hover { background: #e4ebf2; }
+.footer-disclaimer { max-width: 1120px; margin: 0 auto 30px; padding-inline: 24px; line-height: 1.7; font-size: .875rem; }
+@media (max-width: 900px) { .home-pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .home-pillars-grid { grid-template-columns: 1fr; } .cinematic-hero { min-height: 830px; padding-block: 125px 125px; } .cinematic-kicker { margin-bottom: 14px; } .cinematic-group { margin: 8px 0 15px; } .cinematic-headline { margin-top: 14px; } }

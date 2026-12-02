@@ -96,7 +96,7 @@ export default function Home() {
           </p>
           <p>
             {t(
-              "Depuis Sidi Maarouf à Casablanca et avec Abdelmounaim Sraitah au Royaume-Uni, nous accompagnons investisseurs et propriétaires dans les deux pays, avec un suivi à chaque étape.",
+              "Depuis Casablanca, nous accompagnons vos projets au Maroc et collaborons avec un partenaire indépendant au Royaume-Uni pour le développement des relations et des opportunités.",
             )}
           </p>
           <div className="founder-values">
@@ -116,6 +116,18 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="kv-section home-pillars" aria-labelledby="pillars-title">
+        <p className="eyebrow">{t("NOTRE ÉCOSYSTÈME")}</p>
+        <h2 id="pillars-title">{t("Quatre piliers complémentaires")}</h2>
+        <div className="home-pillars-grid">
+          {[
+            ["Immobilier, investissement et gestion", "Études de faisabilité, évaluation et conseil stratégique pour appartements, immeubles, terrains, hôtels et locaux industriels ou commerciaux. Coordination de la gestion fondée sur des chiffres réalistes.", "/invest"],
+            ["Maintenance et rénovation", "Nous cadrons et coordonnons la rénovation de biens anciens avec des professionnels indépendants : structure, plomberie, électricité, plâtre, menuiserie, carrelage, marbre, peinture, aluminium, vitrage et ventilation.", "/maintenance"],
+            ["Académie, conférences et bénévolat", "Mise en pratique pour les jeunes et diplômés, échanges sur les projets et la discipline professionnelle, initiatives locales et orientation gratuite.", "/community"],
+            ["Keyvostra Lifestyle", "Un réseau local envisagé autour de l’ameublement, du sport, des cafés et des services quotidiens, pour soutenir les projets émergents et proposer des avantages à la communauté.", "/community"],
+          ].map(([title, description, to], i) => <Link className="home-pillar" to={to} key={title}><span>0{i + 1}</span><h3>{t(title)}</h3><p>{t(description)}</p><span aria-hidden="true">↗</span></Link>)}
+        </div>
+      </section>
       <InternationalPresence />
 
       <section className="services-section" id="expertises">

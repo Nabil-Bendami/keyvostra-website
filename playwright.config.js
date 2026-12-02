@@ -1,10 +1,10 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
-  use: { baseURL: "http://127.0.0.1:5173", reducedMotion: "reduce" },
+  use: { baseURL: "http://127.0.0.1:5187", reducedMotion: "reduce" },
   webServer: {
-    command: "npm run dev -- --host 127.0.0.1",
-    url: "http://127.0.0.1:5173",
-    reuseExistingServer: !process.env.CI,
+    command: "npm run dev -- --host 127.0.0.1 --port 5187 --strictPort",
+    url: "http://127.0.0.1:5187",
+    reuseExistingServer: false,
   },
 });

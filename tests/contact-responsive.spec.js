@@ -103,23 +103,16 @@ for (const width of [320, 375, 390, 430, 768]) {
   });
 }
 
-test("mobile video opens by touch, closes and restores focus; WhatsApp opens its destination", async ({ browser }) => {
+test("mobile consultation and WhatsApp open their destinations", async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 320, height: 740 }, hasTouch: true, reducedMotion: "reduce",
   });
   await context.addInitScript(() => localStorage.setItem("keyvostra-welcome-seen", "1"));
   await context.route("https://wa.me/**", (route) => route.fulfill({ body: "WhatsApp" }));
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:5173/");
+  await page.goto("http://127.0.0.1:5187/");
   await page.locator(".contact-section").waitFor();
-  await expect(page.locator(".greeting-preview")).toHaveCount(0);
-  const opener = page.locator(".greeting-reopen");
-  await expect(opener).toBeVisible();
-  await opener.tap();
-  await expect(page.locator(".greeting-dialog")).toBeVisible();
-  await page.locator(".greeting-dialog-close").tap();
-  await expect(page.locator(".greeting-dialog")).not.toBeVisible();
-  await expect(opener).toBeFocused();
+  await expect(page.locator(".video-greeting, .greeting-dialog")).toHaveCount(0);
   await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
   const consultation = page.locator(".mobile-consultation a");
   await expect(consultation).toBeInViewport();
@@ -129,11 +122,6 @@ test("mobile video opens by touch, closes and restores focus; WhatsApp opens its
   await expect(consultation).not.toBeVisible();
   await page.locator(".kv-footer").scrollIntoViewIfNeeded();
   await expect(page.locator(".floating-widgets")).toHaveClass(/is-docked/);
-  await opener.scrollIntoViewIfNeeded();
-  await opener.tap();
-  await expect(page.locator(".greeting-dialog")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(opener).toBeFocused();
   const popupReady = page.waitForEvent("popup");
   await page.locator(".wa-fab").tap();
   const popup = await popupReady;
@@ -163,7 +151,7 @@ test("desktop uses country columns and docks widgets before the wordmark", async
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
     await page.locator(".contact-section").waitFor();
-    await expect(page.locator(".greeting-preview")).toBeVisible();
+    await expect(page.locator(".video-greeting")).toHaveCount(0);
     await expect(page.locator(".floating-widgets")).toHaveCSS("display", "contents");
     await page.goto("/contact");
     await page.locator(".contact-section").waitFor();
@@ -177,7 +165,7 @@ test("desktop uses country columns and docks widgets before the wordmark", async
     await page.locator(".kv-footer").scrollIntoViewIfNeeded();
     await expect(page.locator(".floating-widgets")).toHaveClass(/is-footer-visible/);
     await assertNoWidgetOverlap(page);
-    await expect(page.locator(".greeting-reopen")).toBeVisible();
+    await expect(page.locator(".wa-fab")).toBeVisible();
     const wordmark = await page.locator(".footer-wordmark span").boundingBox();
     expect(wordmark.x).toBeGreaterThanOrEqual(24);
     expect(wordmark.x + wordmark.width).toBeLessThanOrEqual(width - 24);

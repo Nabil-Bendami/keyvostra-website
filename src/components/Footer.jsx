@@ -34,11 +34,12 @@ export default function Footer() {
           <div>
             <ContactChannels heading="Royaume-Uni" channels={ukChannels} />
             <p className="uk-contact-role">
-              {t("Cofondateur · Développement commercial UK")}
+              {t("Partenaire indépendant · Développement commercial UK")}
             </p>
           </div>
         </div>
       </div>
+      <p className="footer-disclaimer">{t("Keyvostra Group exerce une activité indépendante de conseil et de coordination de services dans le cadre de l’auto-entrepreneuriat au Maroc. Les travaux spécialisés sont réalisés par des professionnels et partenaires indépendants selon leurs compétences.")}</p>
       <div className="footer-bottom">
         <div className="footer-social">
           <a href={site.founder.linkedin} target="_blank" rel="noopener noreferrer"

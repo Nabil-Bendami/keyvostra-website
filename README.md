@@ -13,8 +13,7 @@ based in Sidi Maarouf, Casablanca.
 - **react-helmet-async** — per-page `<title>`, meta description, Open Graph,
   and Twitter Card tags
 
-No backend. The contact form validates client-side and shows a success state;
-wiring it to a real inbox is a placeholder task, see "Contact form" below.
+There is no application backend. Inquiry forms submit to the external FormSubmit service; recipient activation and delivery must be verified as described below.
 
 ## Getting started
 
@@ -143,15 +142,7 @@ a future hero background.
 
 ## Contact form
 
-`src/components/ContactForm.jsx` validates all fields client-side (required
-name/email/message, email format, optional phone format) and shows a success
-message on submit — but there is no backend, so submissions currently go
-nowhere. To wire it up:
-
-- Point the `handleSubmit` function at an API route, a form backend (e.g.
-  Formspree, Resend, a serverless function), or `mailto:` as a stopgap.
-- Consider adding a honeypot field or reCAPTCHA if the form goes live
-  publicly, to cut down on spam.
+The contact and community inquiry forms use browser validation and POST to FormSubmit. The community form collects the reference application fields. The site does not store applications or confirm enrollment. FormSubmit may require an anti-spam check; recipient activation and actual delivery must be verified before relying on it. See the FormSubmit activation note below.
 
 ## Known content gaps / assumptions made
 

@@ -16,13 +16,13 @@ export default function InternationalPresence() {
         <div className="international-copy">
           <p className="eyebrow">{t("KEYVOSTRA · MOROCCO & UNITED KINGDOM")}</p>
           <h2 id="international-title">
-            {t("Deux pays.")}
+            {t("Collaboration au Royaume-Uni")}
             <br />
-            <em>{t("La même proximité.")}</em>
+            <em>{t("Développement des relations.")}</em>
           </h2>
           <p>
             {t(
-              "Keyvostra vous accompagne au Maroc et au Royaume-Uni. Une présence dans les deux pays, pour échanger sur vos projets immobiliers avec un interlocuteur proche de vous.",
+              "Au Royaume-Uni, une collaboration professionnelle indépendante facilite les échanges avec les clients, les relations commerciales et la recherche de partenariats. Chaque partie exerce son activité en toute indépendance juridique et professionnelle.",
             )}
           </p>
           <div className="international-markets">
@@ -58,11 +58,11 @@ export default function InternationalPresence() {
             <span />
           </span>
           <p className="uk-founder-role">
-            {t("COFONDATEUR · KEYVOSTRA GROUP")}
+            {t("PARTENAIRE INDÉPENDANT · KEYVOSTRA GROUP")}
           </p>
           <h3>{t(uk.name)}</h3>
           <p className="uk-founder-job">
-            {t("Business Development Associate")}
+            {t("UK Business Development")}
             <br />
             <span>{t("Independent Contractor")}</span>
           </p>

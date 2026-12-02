@@ -12,7 +12,7 @@ export default function UKContact() {
         className="contact-page-channels"
       />
       <p className="uk-contact-role">
-        {t("Cofondateur · Développement commercial UK")}
+        {t("Partenaire indépendant · Développement commercial UK")}
       </p>
     </div>
   );

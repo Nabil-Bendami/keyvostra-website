@@ -36,14 +36,14 @@ export default function ContactForm({
           />
         </label>
         <label>
-          {t("Téléphone *")}
+          {t("Téléphone (WhatsApp) *")}
           <input
             name="phone"
             dir="ltr"
             type="tel"
             autoComplete="tel"
             placeholder={t("+212 … / +44 …")}
-            pattern="[+0-9() .\-]{6,25}"
+            pattern="\+?[0-9][0-9 \(\).\-]{5,24}"
             title={t(
               "Saisissez un numéro de téléphone valide (6 à 25 caractères).",
             )}
@@ -51,15 +51,16 @@ export default function ContactForm({
           />
         </label>
       </div>
+      {!service && <label>{t("Ville *")}<input name="city" autoComplete="address-level2" required maxLength={100} /></label>}
       <label>
-        {t("Adresse email *")}
+        {service ? t("Adresse email *") : t("Adresse email (facultatif)")}
         <input
           name="email"
           dir="ltr"
           type="email"
           autoComplete="email"
           placeholder={t("vous@exemple.com")}
-          required
+          required={Boolean(service)}
           maxLength={200}
         />
       </label>
@@ -81,19 +82,18 @@ export default function ContactForm({
       ) : (
         <label>
           {t("Votre besoin")}
-          <select name="service">
-            <option value="Investissement immobilier">
-              {t("Investissement immobilier")}
-            </option>
-            <option value="Gestion & médiation immobilière">
-              {t("Gestion & médiation immobilière")}
-            </option>
-            <option value="Maintenance & rénovation">
-              {t("Maintenance & rénovation")}
-            </option>
+          <select name="service" required defaultValue="">
+            <option value="" disabled>{t("Choisir un domaine")}</option>
+            <option value="real-estate-advisory">{t("Conseil immobilier")}</option>
+            <option value="renovation">{t("Projet de rénovation")}</option>
+            <option value="youth-training">{t("Formation et accompagnement des jeunes")}</option>
+            <option value="seminars">{t("Conférences")}</option>
+            <option value="volunteering">{t("Bénévolat")}</option>
+            <option value="lifestyle-partner">{t("Partenariat Lifestyle")}</option>
+            <option value="uk-inquiry">{t("Demande depuis le Royaume-Uni")}</option>
             <option value="Business Plan">{t("Business Plan")}</option>
             <option value="Rent & Sale">{t("Rent & Sale")}</option>
-            <option value="Autre projet">{t("Autre projet")}</option>
+            <option value="other">{t("Autre projet")}</option>
           </select>
         </label>
       )}

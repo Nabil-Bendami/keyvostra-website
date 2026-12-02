@@ -65,11 +65,7 @@ export default function CinematicHero() {
           <span className="status-dot" />{" "}
           {t("L’IMMOBILIER, DANS TOUTES SES DIMENSIONS.")}
         </p>
-        <h1
-          id="hero-title"
-          className="cinematic-wordmark"
-          aria-label={t("Keyvostra Group")}
-        >
+        <div className="cinematic-wordmark" aria-hidden="true">
           {"KEYVOSTRA".split("").map((letter, i) => (
             <span aria-hidden="true" style={{ "--letter": i }} key={i}>
               {t(letter)}
@@ -78,7 +74,7 @@ export default function CinematicHero() {
           <span className="brand-period" aria-hidden="true">
             .
           </span>
-        </h1>
+        </div>
         <div className="cinematic-group">{t("G R O U P")}</div>
         <a className="hero-countries" href="#international">
           <span>{t("MA · MAROC")}</span>
@@ -86,13 +82,8 @@ export default function CinematicHero() {
           <span>{t("UK · UNITED KINGDOM")}</span>
           <Icon name="arrow_outward" />
         </a>
-        <p className="cinematic-description">
-          {t("Votre patrimoine. Une vision d’ensemble.")}
-          <br />
-          <span>
-            {t("Votre partenaire immobilier au Maroc et au Royaume-Uni.")}
-          </span>
-        </p>
+        <h1 id="hero-title" className="cinematic-headline">{t("Keyvostra Group — Plateforme intégrée de conseil immobilier, coordination de rénovation, accompagnement des jeunes et art de vivre")}</h1>
+        <p className="cinematic-description">{t("Nous accompagnons propriétaires, investisseurs et jeunes au Maroc avec une approche pratique, une organisation claire et la méthode Safeguard Square pour les dimensions juridiques, techniques et financières.")}</p>
         <div className="hero-actions">
           <a className="kv-button" href="#contact">
             {t("Parlons de votre projet")} <Icon name="arrow_outward" />

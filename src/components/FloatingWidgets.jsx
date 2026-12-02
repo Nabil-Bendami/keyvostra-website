@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import StickyCTA from "./StickyCTA";
 import WhatsAppFab from "./WhatsAppFab";
-import VideoGreeting from "./VideoGreeting";
 
 export default function FloatingWidgets() {
   const { pathname } = useLocation();
@@ -49,7 +48,6 @@ export default function FloatingWidgets() {
       <StickyCTA />
       <div className="floating-widget-actions">
         <WhatsAppFab />
-        <VideoGreeting docked={footerVisible} />
       </div>
     </div>
   );

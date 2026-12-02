@@ -1,0 +1,20 @@
+.community-page { padding-top: 90px; }
+.community-wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+.community-hero { background: #10283a; color: #fff; padding: clamp(70px, 10vw, 130px) 0; }
+.community-hero h1 { max-width: 850px; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.08; margin: 20px 0; }
+.community-hero p:not(.community-eyebrow) { max-width: 680px; font-size: 1.2rem; margin-bottom: 30px; }
+.community-eyebrow, .community-number { color: #c8783a; font-weight: 700; letter-spacing: .08em; }
+.community-section { padding-block: 75px; }
+.community-section h2, .community-band h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 20px; }
+.community-section > p, .community-band p { max-width: 800px; line-height: 1.8; }
+.community-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; margin-top: 32px; }
+.community-grid article { background: #f4f3ef; padding: 26px; border-top: 2px solid #c8783a; }
+.community-grid h3 { font-size: 1.2rem; font-weight: 700; margin: 10px 0; }
+.community-grid p { line-height: 1.7; }
+.community-band { background: #e8eceb; padding-block: 70px; }
+.community-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 30px; font-weight: 700; text-decoration: underline; }
+.community-initiatives { padding-top: 0; }
+.community-form { margin-top: 30px; max-width: 800px; }
+.community-form label { display: block; }
+.community-form input, .community-form select, .community-form textarea { width: 100%; }
+html[dir="rtl"] .community-page { text-align: right; }

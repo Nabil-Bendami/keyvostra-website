@@ -17,6 +17,7 @@ const BusinessPlan = lazy(() => import("./pages/BusinessPlan"));
 const RentSale = lazy(() => import("./pages/RentSale"));
 const Portfolio = lazy(() => import("./pages/Portfolio"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
+const Community = lazy(() => import("./pages/Community"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/rent-sale" element={<RentSale />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/portfolio/:slug" element={<ProjectDetail />} />
+            <Route path="/community" element={<Community />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
