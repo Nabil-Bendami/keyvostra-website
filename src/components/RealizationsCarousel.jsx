@@ -33,12 +33,14 @@ export default function RealizationsCarousel() {
 
   useEffect(() => {
     const el = viewport.current;
+    const itemGroup = group.current;
     const measure = () => {
-      cycle.current = group.current.getBoundingClientRect().width;
+      if (!itemGroup.isConnected) return;
+      cycle.current = itemGroup.getBoundingClientRect().width;
       el.scrollLeft = cycle.current;
     };
     const resize = new ResizeObserver(measure);
-    resize.observe(group.current);
+    resize.observe(itemGroup);
     measure();
     return () => resize.disconnect();
   }, [items]);

@@ -7,53 +7,12 @@ import ContactForm from "../components/ContactForm";
 import FounderShowcase from "../components/FounderShowcase";
 import TestimonialCarousel from "../components/TestimonialCarousel";
 import CinematicHero from "../components/CinematicHero";
+import ExpertiseCards from "../components/ExpertiseCards";
 import MotionReveal from "../components/MotionReveal";
 import InvestPreview from "../components/InvestPreview";
 import RealizationsCarousel from "../components/RealizationsCarousel";
 import { testimonials } from "../data/siteData";
 
-const services = [
-  {
-    name: "Invest",
-    icon: "trending_up",
-    line: "Votre investissement, de A à Z.",
-    text: "De l’étude au suivi du projet : nous vous accompagnons dans l’investissement, les démarches juridiques et l’élaboration de votre business plan.",
-    tags: "ANALYSER · IDENTIFIER · INVESTIR",
-    to: "/invest",
-  },
-  {
-    name: "Management",
-    icon: "apartment",
-    line: "Votre patrimoine, bien entouré.",
-    text: "Gestion locative, suivi des revenus et accompagnement à l’achat ou à la vente. Un interlocuteur, une transparence totale.",
-    tags: "GÉRER · ACCOMPAGNER · VALORISER",
-    to: "/management",
-  },
-  {
-    name: "Maintenance",
-    icon: "construction",
-    line: "Préserver chaque détail.",
-    text: "Maintenance préventive, interventions techniques et rénovation : une attention constante pour un bien qui dure.",
-    tags: "ENTRETENIR · RÉPARER · PRÉSERVER",
-    to: "/maintenance",
-  },
-  {
-    name: "Business Plan",
-    icon: "query_stats",
-    line: "Votre projet, chiffré depuis zéro.",
-    text: "Étude de marché, prévisionnel financier et rédaction complète du business plan — à partir d’une page blanche, jusqu’au dossier bancaire.",
-    tags: "ÉTUDIER · CHIFFRER · STRUCTURER",
-    to: "/business-plan",
-  },
-  {
-    name: "Rent & Sale",
-    icon: "key",
-    line: "Louer ou vendre, sereinement.",
-    text: "Estimation juste, mise en valeur du bien, visites filtrées, négociation et contrats sécurisés — en location comme à la vente.",
-    tags: "ESTIMER · LOUER · VENDRE",
-    to: "/rent-sale",
-  },
-];
 export default function Home() {
   const { t } = useTranslation();
   return (
@@ -66,16 +25,7 @@ export default function Home() {
         path="/"
       />
       <CinematicHero />
-      <div className="expertise-strip">
-        <span>{t("UN ACCOMPAGNEMENT COMPLET")}</span>
-        {services.map((s, i) => (
-          <a href="#expertises" key={s.name}>
-            <small>0{t(i + 1)}</small> {t("Keyvostra")}{" "}
-            <strong>{t(s.name)}</strong>
-            <Icon name="arrow_outward" />
-          </a>
-        ))}
-      </div>
+      <ExpertiseCards />
 
       <section
         className="kv-section founder-section founder-showcase-section"
@@ -129,44 +79,6 @@ export default function Home() {
         </div>
       </section>
       <InternationalPresence />
-
-      <section className="services-section" id="expertises">
-        <div className="kv-section">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{t("02 — NOS EXPERTISES")}</p>
-              <h2>
-                {t("Cinq expertises.")}
-                <br />
-                <em>{t("Une même exigence.")}</em>
-              </h2>
-            </div>
-            <p>
-              {t("De la première opportunité à l’entretien quotidien,")}
-              <br />
-              {t("nous pensons votre immobilier dans sa globalité.")}
-            </p>
-          </div>
-          <div className="services-grid">
-            {services.map((s, i) => (
-              <Link className="expertise-card" to={s.to} key={s.name}>
-                <div className="card-top">
-                  <Icon name={s.icon} />
-                  <span>0{t(i + 1)}</span>
-                </div>
-                <p className="service-brand">{t("KEYVOSTRA")}</p>
-                <h3>{t(s.name)}</h3>
-                <h4>{t(s.line)}</h4>
-                <p>{t(s.text)}</p>
-                <div className="service-bottom">
-                  <span>{t(s.tags)}</span>
-                  <Icon name="arrow_outward" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <InvestPreview />
       <RealizationsCarousel />

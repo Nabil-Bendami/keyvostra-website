@@ -346,42 +346,6 @@ a:focus-visible {
   font-weight: 500;
   letter-spacing: -1px;
 }
-.expertise-strip {
-  background: var(--navy);
-  color: var(--cream);
-  padding: 28px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-}
-.expertise-strip > span {
-  font-size: 8px;
-  letter-spacing: 1.5px;
-  max-width: 125px;
-  line-height: 1.8;
-}
-.expertise-strip > a {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 17px;
-  font-weight: 300;
-}
-.expertise-strip strong {
-  font-weight: 500;
-}
-.expertise-strip small {
-  font-size: 9px;
-  color: var(--sky);
-  margin-right: 14px;
-}
-.expertise-strip .material-symbols-outlined {
-  font-size: 17px;
-  margin-left: 25px;
-  color: var(--sky);
-}
 .kv-section {
   max-width: 1440px;
   margin: auto;
@@ -465,9 +429,6 @@ a:focus-visible {
   font-size: 20px;
   color: var(--blue);
 }
-.services-section {
-  background: #efe9de;
-}
 .section-heading {
   display: flex;
   align-items: flex-end;
@@ -483,87 +444,6 @@ a:focus-visible {
   line-height: 1.8;
   color: var(--muted);
   margin-bottom: 5px;
-}
-.services-grid {
-  display: grid;
-  /* Six tracks so the five expertise cards split 3 + 2: the first three span
-     two tracks each, the last two span three each and stay full-width halves. */
-  grid-template-columns: repeat(6, 1fr);
-  gap: 20px;
-}
-.services-grid > .expertise-card {
-  grid-column: span 2;
-}
-.services-grid > .expertise-card:nth-child(4),
-.services-grid > .expertise-card:nth-child(5) {
-  grid-column: span 3;
-}
-.expertise-card {
-  background: var(--cream);
-  padding: 30px 26px 23px;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  transition:
-    transform 0.25s,
-    border-color 0.25s;
-}
-.expertise-card:hover {
-  transform: translateY(-7px);
-  border-color: var(--blue);
-}
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 43px;
-}
-.card-top > .material-symbols-outlined {
-  font-size: 32px;
-  color: var(--blue);
-}
-.card-top > span:last-child {
-  font-size: 11px;
-  color: var(--muted);
-}
-.service-brand {
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-bottom: 5px;
-}
-.expertise-card h3 {
-  font-size: 32px;
-  font-weight: 400;
-  letter-spacing: -0.8px;
-  margin-bottom: 23px;
-}
-.expertise-card h4 {
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 9px;
-}
-.expertise-card > p:not(.service-brand) {
-  font-size: 13px;
-  line-height: 1.85;
-  color: var(--muted);
-  margin-bottom: 29px;
-}
-.service-bottom {
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.service-bottom > span:first-child {
-  font-size: 7px;
-  letter-spacing: 1px;
-}
-.service-bottom .material-symbols-outlined {
-  color: var(--blue);
-  font-size: 22px;
 }
 .portfolio-filters {
   display: flex;
@@ -861,11 +741,6 @@ a:focus-visible {
   margin-top: 20px;
   width: 100%;
 }
-@media (min-width: 1600px) {
-  .expertise-strip {
-    padding-inline: calc((100vw - 1440px) / 2);
-  }
-}
 @media (max-width: 1100px) {
   .desktop-nav {
     gap: 18px;
@@ -890,24 +765,9 @@ a:focus-visible {
   .hero-actions .kv-button {
     padding: 16px;
   }
-  .expertise-strip > a {
-    font-size: 15px;
-  }
-  .expertise-strip .material-symbols-outlined {
-    margin-left: 6px;
-  }
-  .expertise-strip small {
-    margin-right: 4px;
-  }
   .founder-values {
     gap: 12px;
     flex-wrap: wrap;
-  }
-  .expertise-card {
-    padding: 25px 19px;
-  }
-  .expertise-card h3 {
-    font-size: 28px;
   }
   .contact-section {
     gap: 5%;
@@ -964,24 +824,6 @@ a:focus-visible {
   .hero-actions {
     gap: 24px;
   }
-  .expertise-strip {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding-block: 25px;
-  }
-  .expertise-strip > span {
-    max-width: none;
-  }
-  .expertise-strip > a {
-    font-size: 18px;
-  }
-  .expertise-strip .material-symbols-outlined {
-    margin-left: auto;
-  }
-  .expertise-strip small {
-    margin-right: 10px;
-  }
   .kv-section {
     padding: 65px 6%;
   }
@@ -1005,26 +847,6 @@ a:focus-visible {
   .home-page h2 {
     font-size: 42px;
     letter-spacing: -1.5px;
-  }
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-  .services-grid > .expertise-card,
-  .services-grid > .expertise-card:nth-child(4),
-  .services-grid > .expertise-card:nth-child(5) {
-    grid-column: auto;
-  }
-  .expertise-card {
-    padding: 28px;
-  }
-  .card-top {
-    margin-bottom: 25px;
-  }
-  .expertise-card h3 {
-    font-size: 34px;
-  }
-  .service-bottom > span:first-child {
-    font-size: 8px;
   }
   .portfolio-filters {
     flex-wrap: wrap;
@@ -1611,32 +1433,10 @@ a:focus-visible {
   border-radius: 50%;
   margin-right: 170px;
 }
-.motion-home .expertise-strip {
-  padding-block: 33px;
-  background: #0b1731;
-}
-.motion-home .expertise-strip > a {
-  transition:
-    color 0.25s,
-    transform 0.25s;
-}
-.motion-home .expertise-strip > a:hover {
-  transform: translateY(-3px);
-  color: var(--sky);
-}
 .motion-home .section-heading h2,
 .motion-home .trust-section h2 {
   font-weight: 600;
   letter-spacing: -2px;
-}
-.motion-home .expertise-card {
-  border-radius: 22px;
-  padding: 34px 28px;
-  background: #fffaf2;
-  box-shadow: 0 4px 25px #111c4403;
-}
-.motion-home .expertise-card:hover {
-  box-shadow: 0 24px 45px -20px #2457ff35;
 }
 .motion-home .project-image {
   border-radius: 22px;
@@ -1670,19 +1470,11 @@ a:focus-visible {
   opacity: 1;
   translate: none;
 }
-.services-grid > .scroll-reveal:nth-child(2),
 .trust-promises > .scroll-reveal:nth-child(2) {
   transition-delay: 90ms;
 }
-.services-grid > .scroll-reveal:nth-child(3),
 .trust-promises > .scroll-reveal:nth-child(3) {
   transition-delay: 180ms;
-}
-.services-grid > .scroll-reveal:nth-child(4) {
-  transition-delay: 270ms;
-}
-.services-grid > .scroll-reveal:nth-child(5) {
-  transition-delay: 360ms;
 }
 .video-greeting {
   position: fixed;
@@ -2002,9 +1794,6 @@ body:has(.greeting-dialog[open]) {
   }
   .motion-home .trust-section {
     border-radius: 30px 30px 0 0;
-  }
-  .motion-home .expertise-card {
-    padding: 28px;
   }
   .cinematic-bottom > span {
     max-width: 180px;
